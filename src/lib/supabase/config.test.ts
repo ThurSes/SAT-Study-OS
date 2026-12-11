@@ -30,11 +30,22 @@ describe("Supabase deployment configuration", () => {
     expect(siteUrl()).toBe("https://study.vercel.app");
   });
 
-  it("keeps a preview's callback on that deployment unless an explicit origin is set", () => {
+  it("keeps a preview callback on that deployment even with a site origin configured", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv("VERCEL_URL", "study-preview.vercel.app");
     vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "study.vercel.app");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://study.vercel.app");
     expect(siteUrl()).toBe("https://study-preview.vercel.app");
+  });
+
+  it("accepts the legacy anonymous key and rejects privileged credentials", () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "header." + btoa('{"role":"anon"}') + ".signature");
+    expect(supabaseConfig()).not.toBeNull();
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "header." + btoa('{"role":"service_role"}') + ".signature");
+    expect(supabaseConfig()).toBeNull();
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "sb_secret_test");
+    expect(supabaseConfig()).toBeNull();
   });
 
   it("allows local development and an explicitly configured local production smoke test", () => {

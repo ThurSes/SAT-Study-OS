@@ -1,19 +1,32 @@
+function isPublicSupabaseKey(key: string) {
+  if (key.startsWith("sb_publishable_")) return true;
+  const parts = key.split(".");
+  if (parts.length !== 3) return false;
+  try {
+    const payload = JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return payload?.role === "anon";
+  } catch { return false; }
+}
+
 export function supabaseConfig() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  if (!url || !key) return null;
+  if (!url || !key || !isPublicSupabaseKey(key)) return null;
   try {
-    if (new URL(url).protocol !== "https:") return null;
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.pathname !== "/" || parsed.search || parsed.hash) return null;
   } catch { return null; }
   return { url, key };
 }
 
 export function siteUrl() {
-  const deploymentHost = process.env.VERCEL_ENV === "preview"
+  const preview = process.env.VERCEL_ENV === "preview";
+  const deploymentHost = preview
     ? process.env.VERCEL_URL
     : process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  const candidates = [configured, deploymentHost ? `https://${deploymentHost}` : undefined];
+  const deploymentOrigin = deploymentHost ? `https://${deploymentHost}` : undefined;
+  const candidates = preview ? [deploymentOrigin, configured] : [configured, deploymentOrigin];
   for (const candidate of candidates) {
     if (!candidate) continue;
     try {
