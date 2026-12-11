@@ -20,10 +20,11 @@ O servidor de desenvolvimento escuta somente no endereço local.
 
 1. Copie `.env.example` para `.env.local` e preencha a URL, a chave **publicável** e a URL da
    aplicação. `.env.local` é ignorado pelo Git. Não use `service_role` ou chave secreta.
-2. No SQL Editor do projeto, execute uma vez, em ordem, os três arquivos de
+2. No SQL Editor do projeto de teste, execute uma vez, em ordem, os arquivos de
    `supabase/migrations/`. Eles criam apenas as tabelas desta aplicação, RLS e funções.
-3. Execute `supabase/tests/ownership.sql`: testa A/B/anônimo, gabaritos privados, tentativas
-   imutáveis, retry e prazo do simulador. Todos os usuários/dados sintéticos são revertidos.
+3. Execute `supabase/tests/ownership.sql` e `supabase/tests/study_plan.sql` para verificar o acesso
+   de duas contas e do anônimo, além da persistência, da correção e dos fluxos de revisão.
+   As transações revertem os usuários e registros de teste.
 4. Em Authentication → URL Configuration, use Site URL `http://127.0.0.1:3000` e Redirect URL
    `http://127.0.0.1:3000/auth/callback**`. Em hospedagem, ajuste para o domínio real e HTTPS.
 5. Abra `/login`, crie uma conta, confirme o e-mail quando solicitado e entre. O serviço de
@@ -42,9 +43,10 @@ atômica com UUID idempotente. Nenhuma chave administrativa é necessária na ap
 
 O arquivo `.env.local` não vai para o GitHub. No projeto Vercel, abra Settings → Environment
 Variables e cadastre `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` com
-os mesmos valores locais. Cadastre `NEXT_PUBLIC_SITE_URL` com a origem pública HTTPS do site
-(sem caminho), por exemplo `https://sat-study-os-one.vercel.app`. Selecione Production e,
-se necessário, Preview; previews precisam de origem e allow list próprias para o callback.
+os valores do Supabase de cada ambiente. Configure Preview com um Supabase de teste separado
+do usado em Production. Cadastre `NEXT_PUBLIC_SITE_URL` em Production com a origem pública
+HTTPS do site (sem caminho), por exemplo `https://sat-study-os-one.vercel.app`. Em Preview, autorize a
+origem da implantação fornecida via `VERCEL_URL` nas URLs de retorno do projeto de teste.
 Os valores de `.env.example` são uma referência, não são carregados na hospedagem.
 
 Em Supabase → Authentication → URL Configuration, configure Site URL com a origem pública
@@ -62,6 +64,17 @@ em produção não há fallback automático para localhost. Nenhuma chave admini
 [URLs de retorno do Supabase](https://supabase.com/docs/guides/auth/redirect-urls).
 
 ## Funcionalidades
+
+Em `/plano-de-estudos`, escolha 30, 60 ou 90 minutos para receber uma sugestão de tarefa.
+Metas, tarefas, conclusões e revisões são sincronizadas pelo Supabase para a conta autenticada.
+A semana começa na segunda-feira, no horário de São Paulo. A fila inclui os erros do Diário de
+erros do SAT e os registros manuais das demais provas.
+
+Para executar a jornada autenticada de Playwright, use duas contas vazias e descartáveis no
+Supabase de teste. Configure `STUDY_PLAN_TEST_A_EMAIL`, `STUDY_PLAN_TEST_A_PASSWORD`,
+`STUDY_PLAN_TEST_B_EMAIL` e `STUDY_PLAN_TEST_B_PASSWORD` no ambiente de execução.
+`STUDY_PLAN_TEST_URL` pode apontar para a URL completa de `/plano-de-estudos` no Preview.
+Execute `npm run test:e2e -- tests/study-plan.spec.ts`. A jornada cria registros nessas contas.
 
 - `/`: agenda real do dia, próxima atividade, histórico e amostra das últimas tentativas.
   Conta nova começa vazia; não recebe resultados ou meta inventados.

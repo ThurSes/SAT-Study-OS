@@ -89,6 +89,7 @@ export interface ErrorRecord {
   readonly cause: "concept" | "reading" | "attention" | "unknown";
   readonly reflection: string;
   readonly reviewDueDate: string;
+  readonly reviewScheduledAt?: string;
   readonly reviews: readonly { readonly id: string; readonly reviewedAt: string }[];
 }
 

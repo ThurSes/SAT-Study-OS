@@ -1,5 +1,16 @@
 # Estado atual
 
+- Plano de estudos em `/plano-de-estudos` com metas semanais, seleção de 30/60/90 min,
+  tarefas editáveis, conclusão pelo tempo real, histórico semanal e fila integrada ao Diário
+  de erros. A migration aditiva 202612110001 e cinco suítes SQL passaram em PostgreSQL
+  local com Auth/Storage simulados e duas contas sob RLS. Playwright também validou login,
+  edição, conclusão, recarga e revisão no navegador a 320 px, com a API Supabase de teste
+  simulada sobre PostgreSQL local. A auditoria npm retornou zero alertas após as correções.
+  Supabase hospedado está inativo
+  e o conector recusou a leitura do esquema. A Vercel está ligada a ThurSes/SAT-Study-OS,
+  mas o destino Supabase de Preview ainda precisa ser confirmado para validar Auth e
+  persistência hospedados antes do deploy. Produção permanece no commit publicado.
+
 - Simulado completo implementado em /simulador (21/10/2026); treino curto preservado em
   /simulador/treino. Quatro módulos, intervalo, prazos contínuos sem pausa/avanço antecipado,
   adaptação por seção, salvamento idempotente com revisão e resultado de 90 itens pontuados

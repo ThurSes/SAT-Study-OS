@@ -9,7 +9,7 @@ import { toStudyDate } from "@/lib/format-date";
 interface ErrorRow {
   id: string; user_id: string; attempt_id: string | null; exam_attempt_id?: string | null; question_id: string; question_version: number;
   skill_id: string; question_text: string; given_answer: string; correct_answer: string; explanation: string;
-  cause: ErrorRecord["cause"]; reflection: string; review_due_date: string;
+  cause: ErrorRecord["cause"]; reflection: string; review_due_date: string; plan_review_scheduled_at?: string | null;
 }
 interface ReviewRow { id: string; error_id: string; reviewed_at: string }
 
@@ -17,6 +17,7 @@ export function mapError(row: ErrorRow, reviews: readonly ReviewRow[] = []): Err
   return { id: row.id, userId: row.user_id, attemptId: row.attempt_id ?? row.exam_attempt_id ?? row.id, question: { id: row.question_id, version: row.question_version },
     skillId: row.skill_id, questionText: row.question_text, givenAnswer: row.given_answer, correctAnswer: row.correct_answer,
     explanation: row.explanation, cause: row.cause, reflection: row.reflection, reviewDueDate: row.review_due_date,
+    reviewScheduledAt: row.plan_review_scheduled_at ?? undefined,
     reviews: reviews.filter(review => review.error_id === row.id).map(review => ({ id: review.id, reviewedAt: review.reviewed_at })) };
 }
 

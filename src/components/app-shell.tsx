@@ -1,14 +1,15 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, BookOpen, GraduationCap, History, LayoutDashboard, LibraryBig, NotebookPen, PanelTop, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookOpen, CalendarDays, GraduationCap, History, LayoutDashboard, LibraryBig, NotebookPen, PanelTop, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { getIdentity } from "@/lib/supabase/server";
 import { signOut } from "@/features/auth/actions";
 import { Button } from "@/components/ui/button";
 
-type Page = "dashboard" | "study" | "content" | "questions" | "errors" | "history" | "simulator";
+type Page = "dashboard" | "study" | "plan" | "content" | "questions" | "errors" | "history" | "simulator";
 const navigation: { page: Page; href: string; label: string; icon: typeof LayoutDashboard }[] = [
   { page: "dashboard", href: "/", label: "Visão geral", icon: LayoutDashboard },
+  { page: "plan", href: "/plano-de-estudos", label: "Plano de estudos", icon: CalendarDays },
   { page: "study", href: "/estudos", label: "Estudos", icon: BookOpen },
   { page: "content", href: "/conteudos", label: "Conteúdos", icon: GraduationCap },
   { page: "questions", href: "/questoes", label: "Questões", icon: LibraryBig },

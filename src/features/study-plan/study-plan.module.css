@@ -1,0 +1,33 @@
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.suggestion { background: var(--color-surface-muted); }
+.suggestion .heading { color: var(--color-brand); }
+.times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); max-width: 420px; }
+.recommendation { border-top: 1px solid var(--color-border); margin-top: var(--space-4); padding-top: var(--space-4); }
+.start { margin-top: var(--space-4); }
+.notice:not(:empty) { margin-top: var(--space-4); }
+.goals { display: grid; gap: var(--space-4); }
+.goals li:last-child { border-top: 1px solid var(--color-border); padding-top: var(--space-3); }
+.goals progress { display: block; width: 100%; height: 0.5rem; margin-top: var(--space-2); accent-color: var(--color-brand); border: 0; border-radius: var(--radius-pill); overflow: hidden; }
+.goals progress::-webkit-progress-bar { background: var(--color-surface-muted); }
+.goals progress::-webkit-progress-value { background: var(--color-brand); }
+.goals progress::-moz-progress-bar { background: var(--color-brand); }
+.template { background: var(--color-surface-muted); padding: var(--space-4); border-radius: var(--radius-panel); margin-bottom: var(--space-4); }
+.template form { margin-top: var(--space-3); }
+.rows { display: grid; }
+.taskRow { display: flex; align-items: center; justify-content: space-between; text-align: left; width: 100%; min-height: var(--target-min); padding: var(--space-3) var(--space-2); gap: var(--space-3); border-bottom: 1px solid var(--color-border); cursor: pointer; }
+.taskRow:hover { background: var(--color-surface-muted); }
+.taskRow > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.taskRow > span:last-child { display: flex; align-items: center; gap: var(--space-2); flex: none; font-size: var(--type-meta); }
+.taskRow small { display: block; color: var(--color-text-muted); margin-top: var(--space-1); }
+.history { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-block: var(--space-3); }
+.dialog { inset: 0; margin: auto; width: min(calc(100% - 2rem), 38rem); max-height: calc(100dvh - 2rem); background: var(--color-surface); color: var(--color-ink); padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-panel); }
+.dialog::backdrop { background: rgb(10 20 28 / 65%); }
+.dialog h2, .taskTitle { font-size: var(--type-subtitle); font-weight: 600; overflow-wrap: anywhere; }
+.dialog fieldset { min-width: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.editControl { align-self: end; }
+.dialogError { margin-top: var(--space-3); }
+@media (max-width: 47.999rem) {
+  .dialog { padding: var(--space-4); }
+  .times button { padding-inline: var(--space-2); }
+}

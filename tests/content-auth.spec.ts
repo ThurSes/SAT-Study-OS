@@ -37,11 +37,15 @@ test("configured personal areas require login and callback rejects external redi
   await page.goto("/estudos");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Bom ter você por aqui\.|Seu estudo, com intenção\./);
   test.skip(!new URL(page.url()).pathname.startsWith("/login"), "Requires a configured Supabase project; demonstration mode has no account.");
-  for (const path of ["/", "/estudos", "/historico", "/erros", "/questoes", "/simulador", "/recuperar"]) {
+  for (const path of ["/", "/estudos", "/historico", "/erros", "/questoes", "/simulador", "/recuperar", "/plano-de-estudos"]) {
     await page.goto(path);
     await expect(page).toHaveURL(/\/login(?:\?|$)/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bom ter você por aqui.");
   }
+  await expect(page).toHaveURL(/\/login\?next=\/plano-de-estudos$/);
+  const plan = await request.get("/plano-de-estudos", { maxRedirects: 0 });
+  expect(plan.headers()["cache-control"]).toContain("no-store");
+  expect(plan.headers()["x-content-type-options"]).toBe("nosniff");
   const response = await request.get("/auth/callback?next=//example.invalid", { maxRedirects: 0 });
   expect(response.status()).toBe(307);
   expect(response.headers().location).toBe("http://127.0.0.1:3000/login?error=link");

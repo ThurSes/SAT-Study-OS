@@ -57,7 +57,12 @@ export function ErrorDiaryView({ initialRecords, skills, referenceDate, onSaveRe
   onReview?: (id: string, eventId: string) => Promise<SaveResult<ErrorRecord>>;
   developmentData?: boolean;
 }) {
-  const [entries, setEntries] = useState(() => initialRecords.map((record) => ({ record, reviewedHere: Boolean(onReview) && record.reviews.some(review => toStudyDate(review.reviewedAt) === referenceDate) })));
+  const [entries, setEntries] = useState(() => initialRecords.map((record) => {
+    const scheduledAt = record.reviewScheduledAt;
+    const reviewedHere = Boolean(onReview) && record.reviews.some(review =>
+      toStudyDate(review.reviewedAt) === referenceDate && (!scheduledAt || Date.parse(review.reviewedAt) >= Date.parse(scheduledAt)));
+    return { record, reviewedHere };
+  }));
   const [query, setQuery] = useState("");
   const [cause, setCause] = useState("all");
   const [status, setStatus] = useState("all");
